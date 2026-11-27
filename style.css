@@ -1,0 +1,586 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: #06151a;
+    color: white;
+    font-family: Georgia, serif;
+    text-align: center;
+}
+
+.sky {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 50% 25%, #19434b, transparent 60%),
+        linear-gradient(#071a26, #07131c 75%, #02090d);
+    z-index: -2;
+}
+
+.page {
+    position: relative;
+    z-index: 2;
+    padding: 45px 15px 25px;
+}
+
+.intro {
+    animation: fadeIn 2s ease;
+}
+
+.eyebrow {
+    color: #e8c978;
+    letter-spacing: 5px;
+    font-size: 13px;
+    margin-bottom: 18px;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 76px);
+    color: #f5d98d;
+    text-shadow: 0 0 20px #d6a83f;
+}
+
+.intro h2 {
+    font-size: clamp(55px, 9vw, 85px);
+    letter-spacing: 15px;
+    color: white;
+    text-shadow: 0 0 25px #f1d28c;
+}
+
+.subtitle {
+    color: #d9e3df;
+    letter-spacing: 3px;
+    font-size: 14px;
+    margin-top: 12px;
+}
+
+/* TREE */
+
+.tree-scene {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 30px;
+}
+
+.tree {
+    width: 460px;
+    height: 550px;
+    position: relative;
+    transform-origin: bottom center;
+    animation: treeAppear 2s ease both;
+}
+
+.tree-layer {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) scaleY(0);
+    transform-origin: top;
+    height: 0;
+    width: 0;
+    border-left: solid transparent;
+    border-right: solid transparent;
+    filter: drop-shadow(0 5px 5px rgba(0,0,0,.3));
+    animation: growTree 1.2s ease forwards;
+}
+
+.layer-one {
+    top: 25px;
+    border-left-width: 55px;
+    border-right-width: 55px;
+    border-bottom: 125px solid #14834a;
+    animation-delay: .3s;
+}
+
+.layer-two {
+    top: 95px;
+    border-left-width: 105px;
+    border-right-width: 105px;
+    border-bottom: 155px solid #08743d;
+    animation-delay: .7s;
+}
+
+.layer-three {
+    top: 175px;
+    border-left-width: 155px;
+    border-right-width: 155px;
+    border-bottom: 175px solid #086735;
+    animation-delay: 1.1s;
+}
+
+.layer-four {
+    top: 255px;
+    border-left-width: 200px;
+    border-right-width: 200px;
+    border-bottom: 180px solid #07572f;
+    animation-delay: 1.5s;
+}
+
+.layer-five {
+    top: 335px;
+    border-left-width: 225px;
+    border-right-width: 225px;
+    border-bottom: 175px solid #064b2b;
+    animation-delay: 1.9s;
+}
+
+.tree-trunk {
+    position: absolute;
+    width: 65px;
+    height: 75px;
+    background: linear-gradient(90deg, #512b17, #a56835, #512b17);
+    top: 490px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: -1;
+}
+
+/* STAR */
+
+.tree-star {
+    position: absolute;
+    top: -5px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 75px;
+    color: #ffdf6e;
+    z-index: 7;
+    opacity: 0;
+    animation: starGlow 1.5s 2.5s infinite alternate;
+    text-shadow: 0 0 15px gold, 0 0 40px orange;
+}
+
+/* GARLANDS */
+
+.garland {
+    position: absolute;
+    left: 50%;
+    border-bottom: 5px solid #f4cf72;
+    border-radius: 50%;
+    transform: translateX(-50%);
+    z-index: 4;
+    opacity: 0;
+    animation: fadeIn 1.5s 2.7s forwards;
+    filter: drop-shadow(0 0 5px gold);
+}
+
+.garland-one {
+    top: 115px;
+    width: 145px;
+    height: 65px;
+}
+
+.garland-two {
+    top: 210px;
+    width: 245px;
+    height: 90px;
+}
+
+.garland-three {
+    top: 310px;
+    width: 345px;
+    height: 110px;
+}
+
+.garland-four {
+    top: 405px;
+    width: 420px;
+    height: 120px;
+}
+
+/* ORNAMENTS */
+
+.ball {
+    position: absolute;
+    width: 19px;
+    height: 19px;
+    border-radius: 50%;
+    z-index: 5;
+    opacity: 0;
+    animation: ballAppear 1s 2.5s forwards,
+               ballGlow 2s 3s infinite alternate;
+    box-shadow: inset -4px -4px 5px rgba(0,0,0,.4),
+                0 0 12px currentColor;
+}
+
+.red { background: #d71937; color: #ff5369; }
+.gold { background: #ffcf50; color: #ffdf80; }
+.blue { background: #51c6d5; color: #65efff; }
+
+.b1 { top: 110px; left: 48%; }
+.b2 { top: 155px; left: 36%; }
+.b3 { top: 170px; left: 60%; }
+.b4 { top: 205px; left: 25%; }
+.b5 { top: 220px; left: 70%; }
+.b6 { top: 265px; left: 40%; }
+.b7 { top: 280px; left: 76%; }
+.b8 { top: 310px; left: 18%; }
+.b9 { top: 345px; left: 50%; }
+.b10 { top: 370px; left: 82%; }
+.b11 { top: 390px; left: 30%; }
+.b12 { top: 415px; left: 65%; }
+.b13 { top: 445px; left: 43%; }
+.b14 { top: 465px; left: 15%; }
+.b15 { top: 475px; left: 73%; }
+.b16 { top: 250px; left: 53%; }
+.b17 { top: 350px; left: 27%; }
+.b18 { top: 425px; left: 85%; }
+
+/* LIGHTS */
+
+.lights {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+}
+
+.lights span {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #fff1a6;
+    box-shadow: 0 0 12px 5px #ffd75c;
+    animation: lightBlink 1s infinite alternate;
+}
+
+.lights span:nth-child(1) { top: 95px; left: 45%; }
+.lights span:nth-child(2) { top: 140px; left: 57%; }
+.lights span:nth-child(3) { top: 180px; left: 35%; }
+.lights span:nth-child(4) { top: 215px; left: 65%; }
+.lights span:nth-child(5) { top: 250px; left: 45%; }
+.lights span:nth-child(6) { top: 285px; left: 23%; }
+.lights span:nth-child(7) { top: 310px; left: 75%; }
+.lights span:nth-child(8) { top: 350px; left: 57%; }
+.lights span:nth-child(9) { top: 380px; left: 35%; }
+.lights span:nth-child(10) { top: 410px; left: 80%; }
+.lights span:nth-child(11) { top: 445px; left: 22%; }
+.lights span:nth-child(12) { top: 465px; left: 55%; }
+.lights span:nth-child(13) { top: 490px; left: 72%; }
+.lights span:nth-child(14) { top: 320px; left: 45%; }
+.lights span:nth-child(15) { top: 175px; left: 50%; }
+
+/* GIFTS */
+
+.gifts {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 12px;
+    margin-top: -12px;
+    min-height: 115px;
+    position: relative;
+    z-index: 7;
+}
+
+.gift {
+    position: relative;
+    opacity: 0;
+    animation: giftDrop 1s ease forwards;
+}
+
+.gift-a { animation-delay: 3s; }
+.gift-b { animation-delay: 3.4s; }
+.gift-c { animation-delay: 3.8s; }
+.gift-d { animation-delay: 4.2s; }
+.gift-e { animation-delay: 4.6s; }
+
+.gift-body {
+    width: 65px;
+    height: 65px;
+    background: #bd1734;
+    border: 2px solid #edc86f;
+    border-radius: 3px;
+}
+
+.gift-lid {
+    position: absolute;
+    top: -10px;
+    left: -5px;
+    width: 75px;
+    height: 16px;
+    background: #e6c15c;
+    z-index: 2;
+}
+
+.gift-ribbon {
+    position: absolute;
+    width: 12px;
+    height: 65px;
+    top: 0;
+    left: 27px;
+    background: #f6d875;
+}
+
+.gift-b .gift-body {
+    width: 50px;
+    height: 48px;
+    background: #0e7749;
+}
+
+.gift-b .gift-lid { width: 60px; }
+.gift-b .gift-ribbon { height: 48px; left: 19px; }
+
+.gift-c .gift-body {
+    width: 80px;
+    height: 78px;
+    background: #273b82;
+}
+
+.gift-c .gift-lid { width: 90px; }
+.gift-c .gift-ribbon { height: 78px; left: 34px; }
+
+.gift-d .gift-body {
+    width: 55px;
+    height: 55px;
+    background: #8b286b;
+}
+
+.gift-d .gift-lid { width: 65px; }
+.gift-d .gift-ribbon { height: 55px; left: 22px; }
+
+.gift-e .gift-body {
+    width: 68px;
+    height: 65px;
+    background: #c18a27;
+}
+
+/* GREETING */
+
+.greeting {
+    max-width: 550px;
+    margin: 45px auto 35px;
+    animation: fadeIn 2s 4s both;
+}
+
+.greeting h3 {
+    color: #f3d17c;
+    font-size: 25px;
+    margin-bottom: 18px;
+}
+
+.greeting p {
+    line-height: 1.9;
+    color: #dce9e5;
+}
+
+.greeting .love {
+    color: #f3c7d1;
+    margin-top: 15px;
+    font-size: 18px;
+}
+
+/* SURPRISE */
+
+.surprise {
+    margin: 35px auto;
+    max-width: 550px;
+    animation: fadeIn 2s 4.5s both;
+}
+
+.surprise h3 {
+    color: #f3d17c;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.surprise p {
+    color: #dce9e5;
+}
+
+.surprise-gifts {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 20px;
+}
+
+.present {
+    font-size: 55px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    animation: bounce 1.5s infinite alternate;
+    transition: transform .3s;
+}
+
+.present:hover {
+    transform: scale(1.3) rotate(10deg);
+}
+
+.letter {
+    border: 1px solid #d8b65f;
+    background: rgba(255,255,255,.06);
+    border-radius: 15px;
+    padding: 22px;
+    margin: 20px auto;
+    max-width: 400px;
+    color: #f5d98d;
+    line-height: 1.8;
+    min-height: 70px;
+}
+
+/* BUTTONS */
+
+.controls {
+    margin: 30px auto;
+}
+
+.controls button {
+    border: 1px solid #e5c477;
+    background: transparent;
+    color: #f5d98c;
+    padding: 13px 24px;
+    border-radius: 30px;
+    margin: 7px;
+    cursor: pointer;
+    transition: .3s;
+    font-family: inherit;
+}
+
+.controls button:hover {
+    background: #e5c477;
+    color: #06151a;
+}
+
+footer {
+    color: #a8bdb6;
+    font-size: 13px;
+    padding: 25px;
+}
+
+/* SNOW */
+
+.snowflake {
+    position: fixed;
+    top: -20px;
+    color: white;
+    pointer-events: none;
+    z-index: 1;
+    animation: snowFall linear infinite;
+}
+
+@keyframes snowFall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+
+/* FIREWORKS */
+
+.firework {
+    position: fixed;
+    font-size: 30px;
+    z-index: 10;
+    pointer-events: none;
+    animation: explode 1.5s ease-out forwards;
+}
+
+@keyframes explode {
+    0% { transform: scale(0); opacity: 1; }
+    70% { transform: scale(2); opacity: 1; }
+    100% { transform: scale(3); opacity: 0; }
+}
+
+/* CONFETTI */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    z-index: 15;
+    pointer-events: none;
+    animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+/* ANIMATIONS */
+
+@keyframes growTree {
+    to { transform: translateX(-50%) scaleY(1); }
+}
+
+@keyframes starGlow {
+    from { opacity: .6; scale: .9; }
+    to { opacity: 1; scale: 1.2; }
+}
+
+@keyframes ballAppear {
+    to { opacity: 1; }
+}
+
+@keyframes ballGlow {
+    from { filter: brightness(.8); }
+    to { filter: brightness(1.6); }
+}
+
+@keyframes lightBlink {
+    from { opacity: .4; }
+    to { opacity: 1; }
+}
+
+@keyframes giftDrop {
+    from { opacity: 0; transform: translateY(-100px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes bounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-12px); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes treeAppear {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* MOBILE */
+
+@media(max-width: 550px) {
+    .tree {
+        transform: scale(.75);
+        margin-top: -50px;
+        margin-bottom: -70px;
+    }
+
+    .gifts {
+        transform: scale(.8);
+    }
+
+    h1 {
+        font-size: 38px;
+    }
+
+    .intro h2 {
+        font-size: 55px;
+    }
+
+    .greeting h3,
+    .surprise h3 {
+        font-size: 20px;
+    }
+}
+
+@media(max-width: 380px) {
+    .tree {
+        transform: scale(.62);
+        margin-top: -85px;
+        margin-bottom: -95px;
+    }
+}
